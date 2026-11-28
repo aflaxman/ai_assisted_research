@@ -760,3 +760,35 @@ grams of food, from dietary intake. Sodium is harmful above its minimum risk
 level. Fruits and vegetables are harmful below theirs. The GBD 2023 sodium
 exposure for Australian adults on this branch runs from 2.1 to 4.2 g/day by
 age and sex, which agrees with the unit.
+
+### 2026-11-28: the minimum risk level for sodium across GBD rounds
+
+Asked: whether the GBD nutrition team has reworked the theoretical minimum risk
+exposure distribution for sodium for the round in progress.
+
+**Published rounds.** `db_queries.get_rei_metadata(rei_set_id=2, release_id=...,
+include_all_metadata=True)` gives a uniform range of 1 to 5 g/day for releases
+6, 9 and 16, which are GBD 2019, 2021 and 2023. The GBD 2023 risk-factor
+methods appendix, in the modelling strategy for dietary risks on page 154, says
+that the range rests on a literature review, collaborator discussion and a
+decision of the GBD Scientific Council, and that it has stayed the same since
+GBD 2013.
+
+**The round in progress.** I checked the internal metadata and reported the
+result to the user. Unpublished values are not recorded here.
+
+**What this branch uses.** The artifact builders write the range of 1 to 5
+g/day. `vivarium_public_health` takes the midpoint, 3 g/day, as the minimum
+risk level for the direct effect of sodium on stomach cancer. The path from
+sodium to SBP does not use the GBD range. It uses the paper's floor of 2 g/day
+in `sbp_link.py`.
+
+The choice of level matters. The table uses the intake distributions of
+appendix Table S1 for adults aged 25 and over, as lognormal distributions,
+unweighted over age, sex and SEIFA quintile.
+
+| Minimum risk level | Share of adults below it | Mean intake above it |
+|---|---|---|
+| 2 g/day, the paper's floor | 15% | 1.34 g/day |
+| 3 g/day, the midpoint of the GBD range | 48% | 0.66 g/day |
+| uniform on 1 to 5 g/day, averaged over the range | not one level | 0.86 g/day |
