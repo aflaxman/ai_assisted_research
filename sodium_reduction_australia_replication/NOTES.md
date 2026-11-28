@@ -737,3 +737,26 @@ direct in GBD. The factor through SBP is 1 only for HHD and aortic aneurysm.
 One observation: for fruits the factors through SBP and through LDL-C are equal
 to three decimals for IHD, and all three mediators have 0.050 for ischemic
 stroke. The matrix does not say why.
+
+### 2026-11-28: exposure units for sodium, fruits and vegetables
+
+Asked: is the sodium exposure in mg/day, and what are the units for fruits and
+vegetables?
+
+All three are in grams per day. Sodium is not in mg/day. The unit and the
+definition come from the GBD 2023 risk-factor methods appendix, pages 130 and
+131, as returned by the GBD exposure tool. The relative risk scale and the
+theoretical minimum risk level come from `gbd_mapping` 5.0.4.
+
+| Risk | Unit | What is measured | Relative risk scale | Theoretical minimum risk level |
+|---|---|---|---|---|
+| Diet high in sodium | g/day | 24-hour urinary sodium excretion | per 1 g/day | 1 to 5 g/day |
+| Diet low in fruits | g/day | fruit eaten: fresh, frozen, cooked, canned or dried, without juice and without salted or pickled fruit | per 100 g/day | 340 to 350 g/day |
+| Diet low in vegetables | g/day | vegetables eaten, without legumes, juice, nuts and seeds, salted or pickled vegetables, and starchy vegetables such as potatoes or corn | per 100 g/day | 306 to 372 g/day |
+
+The unit label is the same and the quantities differ by a factor of about 100.
+Sodium is grams of the nutrient, measured in urine. Fruits and vegetables are
+grams of food, from dietary intake. Sodium is harmful above its minimum risk
+level. Fruits and vegetables are harmful below theirs. The GBD 2023 sodium
+exposure for Australian adults on this branch runs from 2.1 to 4.2 g/day by
+age and sex, which agrees with the unit.
