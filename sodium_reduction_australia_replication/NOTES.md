@@ -699,3 +699,41 @@ through SBP: diet low in fruits, diet low in vegetables, diet high in sodium,
 lead exposure in bone, and high BMI in adults. Low physical activity is not
 among them. An arrow from physical activity to SBP or to BMI in the concept
 model therefore needs a source outside GBD.
+
+### 2026-11-28: sodium, fruits and vegetables through SBP
+
+Asked: GBD has the effect of sodium on cardiovascular disease fully mediated by
+SBP. Is the same true of fruits and vegetables?
+
+It is true of sodium and not of fruits and vegetables. The table has the mean
+mediation factor through SBP from `get_risk_mediation_matrix` for release 16.
+Release 9 (GBD 2021) has the same rows and values.
+
+| Outcome | Diet high in sodium | Diet low in fruits | Diet low in vegetables |
+|---|---|---|---|
+| IHD | 1.000 | 0.065 | 0.041 |
+| Ischemic stroke | 1.000 | 0.050 | 0.027 |
+| Intracerebral hemorrhage | 1.000 | 0.024 | 0.036 |
+| Subarachnoid hemorrhage | 1.000 | 0.024 | 0.036 |
+| CKD | 1.000 | 0.849 | 0.945 |
+| HHD | 1.000 | 1.000 | 1.000 |
+| Aortic aneurysm | 1.000 | 1.000 | 1.000 |
+| Atrial fibrillation | 1.000 | no pair | no pair |
+| PAD | 1.000 | none, FPG is 1.000 | none, FPG is 1.000 |
+
+For sodium the nine rows above are the whole matrix, and SBP is the only
+mediator. Stomach cancer is a direct pair and is not in the matrix.
+
+Fruits and vegetables have two more mediators. For fruits the factors through
+LDL-C are 0.065 for IHD and 0.050 for ischemic stroke, and the factor through
+FPG is 0.050 for ischemic stroke. For vegetables the factors through LDL-C are
+0.041 and 0.087, and the factors through FPG are 0.063 for IHD and 0.083 for
+ischemic stroke and intracerebral hemorrhage. FPG also carries the rest of the
+CKD effect, and all of the effect on type 2 diabetes, PAD and tuberculosis.
+
+Most of the effect of fruits and vegetables on IHD and stroke is therefore
+direct in GBD. The factor through SBP is 1 only for HHD and aortic aneurysm.
+
+One observation: for fruits the factors through SBP and through LDL-C are equal
+to three decimals for IHD, and all three mediators have 0.050 for ischemic
+stroke. The matrix does not say why.
