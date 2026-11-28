@@ -679,3 +679,23 @@ One check did not finish. I started a pull of the GBD 2023 relative risks for
 BMI in adults for Australia through `vivarium_inputs`, to see that they arrive
 in a usable form. The pull reached 28 GB of memory in 12 minutes inside a job
 with a 64 GB limit, and I stopped it. The check needs a job with more memory.
+
+### 2026-11-28: physical activity and SBP in the mediation matrix
+
+Asked: does GBD currently mediate low physical activity through SBP?
+
+No. `ihme_cc_risk_utils.get_risk_mediation_matrix(rei_id=125, release_id=16)`
+returns eight rows for GBD 2023, and high FPG is the mediator in every row.
+Release 9 (GBD 2021) returns the same rows and values.
+
+| Outcome | Mediation factor through FPG |
+|---|---|
+| IHD | 0.144 |
+| Ischemic stroke | 0.078 |
+| Type 2 diabetes, CKD, PAD, tuberculosis | 1.000 |
+
+I also queried every risk ID in release 16. Five risks have any mediation
+through SBP: diet low in fruits, diet low in vegetables, diet high in sodium,
+lead exposure in bone, and high BMI in adults. Low physical activity is not
+among them. An arrow from physical activity to SBP or to BMI in the concept
+model therefore needs a source outside GBD.
